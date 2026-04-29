@@ -1,48 +1,75 @@
 # Alert-Driven Automation Platform
 
-A self-service alert-automation platform built on **KeepHQ** for our L2/L3 platform teams and the application teams downstream of them. Workflows are version-controlled YAML that match incoming alerts via CEL, pull live context, and close the loop with real remediation — replacing the manual `kubectl` work an on-call engineer does at 03:00.
+!!! warning "Internal — do not share externally"
+    This site renders pre-discovery artefacts that reference internal alert volumes, infrastructure topology, and remediation surfaces. **Authenticated internal access only.** Do not deploy to a public URL or anywhere indexed by search engines without a Security review of the content.
 
-!!! info "Status"
-    **Pre-discovery:** complete. **Discovery week 1:** starting after stakeholder sign-off on the artefacts below.
+## The 90-second read
 
-## Discovery artefacts
+You're here because someone shared this URL ahead of the alert-automation workshop. In one paragraph:
+
+> Our L2/L3 platform teams handle ~**4,000 alerts/minute**. Today the runbooks live in wikis and end with a human running `kubectl` at 03:00. We want to deploy **KeepHQ** as a shared platform so each team encodes its runbooks as version-controlled YAML that triggers automatically on a matching alert and closes the loop with real remediation. Pilot is ≤ 3 teams; full rollout is out of scope for v1. The decision being requested is **go / no-go on starting discovery week 1.**
+
+| What | Where | Reading time |
+|---|---|---|
+| The ask, the pain, the recommendation | [Project description](alert-automation-project.md) | ~5 min |
+| Are we ready to start discovery? (11 items) | [Pre-discovery checklist](alert-automation-pre-discovery.md) | ~10 min |
+| How will we actually build it? | [Technical design](alert-automation-hld.md) | ~15 min |
+
+## Read by role
 
 <div class="grid cards" markdown>
 
--   :material-file-document-outline: __Project description__
+-   :material-account-tie: __Leadership / VP__
 
     ---
 
-    Half-page workshop write-up — the pain, the goal, the solution, and the architectural recommendation on why we ship on Keep's engine for v1 rather than transpiling to Argo or Airflow. Includes a deep-dive appendix sourced from the repo.
+    Read the [project description](alert-automation-project.md) — the half-page note. Skip the technical appendix unless you want it. The decision you're being asked to make is summarised in the box above.
 
-    [:octicons-arrow-right-24: Read the project description](alert-automation-project.md)
-
--   :material-clipboard-check-outline: __Pre-discovery checklist__
+-   :material-clipboard-text-outline: __Product / PM__
 
     ---
 
-    The eleven pre-discovery items: background, problem, scope, supporting data, use cases, personas, customer impact, market, OKRs, stakeholders, and the discovery plan. Items needing empirical data are explicitly scoped to discovery week 1.
+    Read the [pre-discovery checklist](alert-automation-pre-discovery.md). It maps the eleven gate items, including OKRs, personas, customer impact, and what discovery week 1 will measure that we can't measure today.
 
-    [:octicons-arrow-right-24: Read the checklist](alert-automation-pre-discovery.md)
-
--   :material-sitemap-outline: __High-level technical design__
+-   :material-sitemap-outline: __Engineering lead__
 
     ---
 
-    Eleven-component system overview, ASCII data-flow diagram, integration matrix, and the security/scalability/reliability sections. Stops at the high-level line — detailed schemas and APIs are left to discovery.
-
-    [:octicons-arrow-right-24: Read the HLD](alert-automation-hld.md)
+    Read the [HLD](alert-automation-hld.md). Eleven components, an ASCII data-flow diagram, integration matrix, and the security/scalability/reliability sections. Stops at the high-level line — schemas and APIs are deferred to discovery.
 
 </div>
 
+## Status & milestones
+
+| Stage | State | Owner |
+|---|---|---|
+| Pre-discovery write-up | :material-check-circle: complete | Author |
+| Pre-discovery gate review | :material-clock-outline: pending | Sponsor + Security + Eng leads |
+| Discovery week 1 | :material-clock-outline: starts after gate | Discovery group (§11 of checklist) |
+| POC build | :material-clock-outline: ~6 weeks after discovery | Pilot team |
+| POC review gate | :material-clock-outline: end of POC | Sponsor |
+
 ## Headline numbers
 
-- **~4,000 alerts/minute** ingested across the in-scope platforms — the load-bearing fact that defeats any human-triage strategy.
-- **0%** of alerts auto-resolved today; v1 target is to put the first slice of a documented runbook on rails for ≤ 3 pilot teams.
+- **~4,000 alerts/minute** ingested today across in-scope platforms — the load-bearing fact.
+- **0%** of alerts auto-resolved today; v1 success is the first slice on rails for ≤ 3 pilot teams.
 - **One material engineering task** for v1 beyond rollout: finish the ARQ-distributed workflow-execution path (the commented-out TODO at `src/workflowmanager/workflowmanager.py:522-568`).
 
 ## How to use this site
 
-- Use the search box (top right) to jump to a phrase across all three docs.
-- Each document has a left-hand section ToC and a right-hand anchor list for in-page navigation.
-- Toggle the theme via the sun/moon icon in the header.
+- **Search** (top right) — searches across all three docs. Try `4,000 alerts` or `bash` or `Argo`.
+- **Left rail** — section ToC for the current doc.
+- **Right rail** — anchors for the section you're reading; click the link icon next to a heading to copy a deep-link.
+- **Header sun/moon** — toggle dark mode. The site respects your system preference by default.
+- **Mobile** — responsive; the ASCII diagram in the HLD scrolls horizontally inside its code block.
+
+## Open follow-ups (not yet decided)
+
+These are deliberate gaps in the v1 of this site. Each one needs a human decision before workshop or shortly after.
+
+- [ ] **Hosting choice.** Local serve / GitHub Pages (private) / internal docs portal — pending.
+- [ ] **Security sign-off** on the content being shared (alert volumes, topology, remediation surface).
+- [ ] **Stakeholder validation** that "MkDocs Material site" is the right format vs PDF / Confluence / Notion. Asserted, not yet validated with the five workshop invitees.
+- [ ] **Personas in §6** of the checklist use illustrative names (Yossi / Maya / Avi). Real pilot-team representatives are assigned during discovery week 1.
+- [ ] **Success metric for this site.** Proxy: ≥ 3 of 5 invitees open the URL before the workshop (no analytics wired yet — relies on shared-link reporting).
+- [ ] **Content drift.** Source `.md` files live in `keep-workflows/docs/` and are symlinked into this site, so updates there appear here on rebuild — but the rebuild is manual until CI is wired.

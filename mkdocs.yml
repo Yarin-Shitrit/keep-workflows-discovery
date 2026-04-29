@@ -23,9 +23,7 @@ theme:
       toggle:
         icon: material/weather-sunny
         name: Switch to light mode
-  font:
-    text: Inter
-    code: JetBrains Mono
+  font: false
   features:
     - navigation.instant
     - navigation.instant.progress
@@ -93,7 +91,13 @@ nav:
 
 extra:
   generator: false
+  status:
+    new: Recently added
+    deprecated: Deprecated
   social:
     - icon: fontawesome/solid/book
       link: ./
       name: Discovery hub
+
+# Hosting note: this site is intended for an authenticated internal endpoint
+# only. Do not deploy to a public URL or anywhere indexed by search engines.
